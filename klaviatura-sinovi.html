@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yangi alifbo: klaviatura sinovi</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#17211e;--dim:#5b6964;--line:#d3dbd7;--acc:#0b6b57;--accbg:#d9eee7;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#121816;--card:#1b2320;--ink:#e7eeeb;--dim:#9dada7;--line:#34403b;--acc:#5cc9ae;--accbg:#1d3f36;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:940px;margin:auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+p{margin:0 0 12px;max-width:70ch}.dim{color:var(--dim);font-size:14px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:focus-visible,#box:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+#tabs button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);font-weight:600}
+#box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;font-size:25px;line-height:1.6;min-height:125px;cursor:text}
+#box .done{color:var(--dim)}#box .cur{background:var(--accbg);box-shadow:inset 0 -3px var(--acc)}#box .err{color:var(--bad);box-shadow:inset 0 -3px var(--bad)}
+#status{min-height:26px;margin:8px 0 12px}
+.row{display:flex;gap:4px;margin-bottom:4px}
+.key{flex:1 1 0;min-width:0;height:46px;border:1px solid var(--line);border-radius:6px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:17px}
+.key.new{border-color:var(--acc);color:var(--acc);font-weight:700}.key.next{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.key small{font-size:11px;margin-left:3px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--dim);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+</style>
+</head>
+<body><main>
+<h1>Qaysi joylashuvda tezroq yozasiz?</h1>
+<p>Matn ustiga bosing va yozishni boshlang. Xato bossangiz, to‘g‘ri tugma bosilguncha kursor joyida turadi. Kompyuteringizda qaysi til yoqilganining ahamiyati yo‘q.</p>
+<div id="tabs"></div>
+<p id="desc" class="dim"></p>
+<div id="box" tabindex="0" role="textbox" aria-label="Yozish maydoni"></div>
+<div id="status" aria-live="polite"></div>
+<div id="kb" aria-hidden="true"></div>
+<div class="bar"><button id="next">Navbatdagi sinov</button><button id="hide">Klaviaturani yashirish</button></div>
+<h2>Natijalar</h2>
+<div class="scroll"><table><thead><tr><th>Joylashuv</th><th>Sinov</th><th>So‘z/daqiqa</th><th>Oxirgi 3 ta</th><th>Yangi harf, ms</th><th>Oddiy harf, ms</th><th>Xato, %</th></tr></thead><tbody id="res"></tbody></table></div>
+<p class="dim" style="margin-top:12px">“Yangi harf” Ö, Ğ, Ş, Ç ni yozishga ketgan o‘rtacha vaqt (eski yozuvda ikkala tugma birga). Avval shu ustunga qarang, u matnga kamroq bog‘liq. Har joylashuvda kamida 5 marta yozing: eski yozuvga qo‘lingiz o‘rgangan, yangilariga hali yo‘q, shuning uchun “Oxirgi 3 ta” o‘sib boryaptimi, shuni kuzating.</p>
+<div class="bar"><button id="copy">Natijani nusxalash</button><button id="reset">Natijalarni o‘chirish</button></div>
+</main>
+<script>
+const L={
+ A:{n:'Tavsiya',d:'Ş va Ö barmoq turadigan qatorda. O‘zbekcha matnda eng ko‘p uchraydigan ikkitasi shular.',m:{'ş':'Semicolon','ö':'Quote','ç':'BracketLeft','ğ':'BracketRight','ʼ':'Backquote'}},
+ B:{n:'uktamov-sh',d:'uktamov-sh/alifbo loyihasidagi joylashuv.',m:{'ğ':'BracketLeft','ö':'BracketRight','ç':'Backslash','ş':'Semicolon','ʼ':'Quote'}},
+ C:{n:'Uzbek-Latin-2026',d:'Uzbek-Latin-Keyboard-2026 loyihasidagi joylashuv.',m:{'ğ':'BracketLeft','ş':'BracketRight','ö':'Semicolon','ç':'Quote','ʼ':'Backquote'}},
+ D:{n:'AltGr + harf',d:'O‘ng Alt tugmasini bosib turib O, G, S yoki C ni bosing.',alt:1,m:{'ö':'KeyO','ğ':'KeyG','ş':'KeyS','ç':'KeyC','ʼ':'Quote'}},
+ E:{n:'Eski yozuv',d:'Solishtirish uchun: hozirgi o‘, g‘, sh, ch bilan yozish.',old:1,m:{}}
+};
+const T=["Bugun ertalab bozorga borib, bir kilo guruç va beşta olma oldim.","Oğlim maktabdan kelgaç, avval darsini qiladi, keyin köçaga çiqadi.","Toğ yonbağrida kiçik bir uy bor, uning yonidan soy oqib ötadi.","Biz kelasi hafta poytaxtga boramiz va eski döstlarni köramiz.","Şahar markazida yangi kutubxona oçildi, u yerda minglab kitob bor.","Onam har yakşanba kuni oş damlaydi va qöşnilarni çaqiradi.","Kiçkina qizça gullarga suv quydi, keyin soyada dam oldi.","Işni vaqtida tugatiş uçun ertaroq boşlaş kerak, dedi ustoz.","Qişda kunlar qisqa, tunlar uzun böladi, havo ança soviydi.","Maʼlumotni diqqat bilan öqing va savollarga qisqa javob yozing.","Bog‘da örik gullagan, qaldirğoçlar uçib kelgan, bahor boşlandi.","Çoy iç, biroz öylab kör, şoşilmasdan toğri qaror qabul qil.","Dehqonlar tong otmasdan dalaga çiqib, paxta teriştirdi.","U yangi sözlarni daftariga yozib, har kuni takrorlaydi.","Sanʼat inson qalbini boyitadi va hayotga mazmun bağişlaydi.","Poyezd keç keldi, şuning uçun biz yarim soat kutib qoldik."].map(s=>s.replace(/g‘/g,'ğ'));
+const ROWS=[['Backquote','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0','Minus','Equal'],[...'QWERTYUIOP'].map(c=>'Key'+c).concat('BracketLeft','BracketRight','Backslash'),[...'ASDFGHJKL'].map(c=>'Key'+c).concat('Semicolon','Quote'),[...'ZXCVBNM'].map(c=>'Key'+c).concat('Comma','Period','Slash'),['ShiftLeft','Space','AltRight']];
+const FACE={Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',ShiftLeft:'Shift',Space:'Bo‘sh joy',AltRight:'AltGr'};
+const OLD={'ö':['KeyO','Quote'],'ğ':['KeyG','Quote'],'ş':['KeyS','KeyH'],'ç':['KeyC','KeyH'],'ʼ':['Quote']},OLDTXT={'ö':'o‘','ğ':'g‘','ş':'sh','ç':'ch','ʼ':'’'};
+const $=i=>document.getElementById(i),SP='öğşç',KEY='klav-sinov-2';
+let runs=[];try{runs=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(runs))}catch(e){}};
+let id='A',units=[],u=0,k=0,start=0,last=0,unitMs=0,errs=0,bad=false,times={n:[],o:[]},alt=false,deck=[],over=false;
+
+function draw(){if(!deck.length)deck=T.slice().sort(()=>Math.random()-.5);return deck.pop()}
+function plan(ch){
+ const lo=ch.toLowerCase(),up=ch!==lo,l=L[id];
+ if(l.old&&OLD[lo]){const a=OLD[lo].map((c,i)=>({c,s:up&&i===0,a:false}));const t=OLDTXT[lo];return{t:up?t[0].toUpperCase()+t.slice(1):t,keys:a,sp:SP.includes(lo)}}
+ if(l.m[lo])return{t:ch,keys:[{c:l.m[lo],s:up,a:!!l.alt}],sp:SP.includes(lo)};
+ const c=lo===' '?'Space':lo===','?'Comma':lo==='.'?'Period':'Key'+lo.toUpperCase();
+ return{t:ch,keys:[{c,s:up,a:false}],sp:false,letter:/[a-z]/.test(lo)&&!up};
+}
+function begin(){units=[...draw()+' '+draw()].map(plan);u=k=errs=0;start=last=unitMs=0;bad=over=false;times={n:[],o:[]};
+ $('status').textContent='Birinchi harfni bosganingizda vaqt boshlanadi.';$('desc').textContent=L[id].d;tabs();text();board()}
+function tabs(){$('tabs').replaceChildren(...Object.keys(L).map(i=>{const b=document.createElement('button');b.textContent=L[i].n;b.setAttribute('aria-pressed',i===id);b.onclick=()=>{id=i;begin();$('box').focus()};return b}))}
+function text(){$('box').replaceChildren(...units.map((x,i)=>{const s=document.createElement('span');s.textContent=x.t;s.className=i<u?'done':i===u?(bad?'cur err':'cur'):'';return s}))}
+function board(){const want=over?null:units[u].keys[k],inv={};for(const c in L[id].m)inv[L[id].m[c]]=c;
+ $('kb').replaceChildren(...ROWS.map((r,ri)=>{const d=document.createElement('div');d.className='row';d.style.paddingLeft=[0,24,36,56,90][ri]+'px';
+  r.forEach(c=>{const e=document.createElement('div');e.className='key';e.textContent=FACE[c]||c.slice(-1);
+   if(inv[c]){e.classList.add('new');const v=inv[c].toUpperCase();if(L[id].alt){const s=document.createElement('small');s.textContent=v;e.append(s)}else e.textContent=v}
+   if(c==='Space')e.style.flexGrow=5;
+   if(want&&(want.c===c||(c==='ShiftLeft'&&want.s)||(c==='AltRight'&&want.a)))e.classList.add('next');d.append(e)});return d}))}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+function finish(){const min=(last-start)/60000,keys=units.reduce((s,x)=>s+x.keys.length,0);
+ const r={id,wpm:(units.length-1)/5/min,n:avg(times.n),o:avg(times.o),e:100*errs/(keys+errs)};runs.push(r);save();over=true;
+ $('status').textContent=`Tayyor: ${r.wpm.toFixed(0)} so‘z/daqiqa, yangi harf ${r.n.toFixed(0)} ms, xato ${r.e.toFixed(1)}%. Davom etish uchun Enter bosing.`;results()}
+function results(){$('res').replaceChildren(...Object.keys(L).map(i=>{const a=runs.filter(r=>r.id===i),f=(p,d,x=a)=>x.length?avg(x.map(r=>r[p])).toFixed(d):'–';
+ const tr=document.createElement('tr');[L[i].n,a.length,f('wpm',0),f('wpm',0,a.slice(-3)),f('n',0),f('o',0),f('e',1)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});return tr}))}
+// Eng kam sinalgan joylashuv tanlanadi, tenglar orasidan tasodifiy
+function nextRun(){const c=i=>runs.filter(r=>r.id===i).length,ks=Object.keys(L),m=Math.min(...ks.map(c)),p=ks.filter(i=>c(i)===m);id=p[Math.random()*p.length|0];begin();$('box').focus()}
+$('box').addEventListener('keydown',e=>{
+ if(e.code==='AltRight'){alt=true;e.preventDefault();return}
+ if(/^(Shift|Control|Alt|Meta|Caps)/.test(e.code)||e.code==='Tab'||/^F\d/.test(e.code))return;
+ const ag=alt||e.getModifierState('AltGraph');
+ if((e.ctrlKey||e.metaKey||e.altKey)&&!ag)return;
+ e.preventDefault();if(e.repeat)return;
+ if(over){if(e.code==='Enter')nextRun();return}
+ const w=units[u].keys[k],now=performance.now();
+ if(!start){start=last=now;$('status').textContent='Yozilyapti…'}
+ if(e.code!==w.c||e.shiftKey!==w.s||ag!==w.a){errs++;bad=true;text();return}
+ unitMs+=now-last;last=now;bad=false;k++;
+ if(k===units[u].keys.length){if(u>0){if(units[u].sp)times.n.push(unitMs);else if(units[u].letter)times.o.push(unitMs)}unitMs=0;k=0;u++}
+ if(u===units.length)finish();
+ text();board();
+});
+addEventListener('keyup',e=>{if(e.code==='AltRight'){alt=false;e.preventDefault()}});
+addEventListener('blur',()=>alt=false);
+$('next').onclick=nextRun;
+$('hide').onclick=()=>{const h=$('kb').hidden=!$('kb').hidden;$('hide').textContent=h?'Klaviaturani ko‘rsatish':'Klaviaturani yashirish';$('box').focus()};
+$('reset').onclick=()=>{if(confirm('Barcha natijalar o‘chirilsinmi?')){runs=[];save();results()}};
+$('copy').onclick=async()=>{const s=[...document.querySelectorAll('table tr')].map(r=>[...r.children].map(c=>c.textContent).join('\t')).join('\n');try{await navigator.clipboard.writeText(s);$('copy').textContent='Nusxalandi'}catch(e){$('copy').textContent='Nusxalab bo‘lmadi'}setTimeout(()=>$('copy').textContent='Natijani nusxalash',1500)};
+begin();results();
+</script></body></html>

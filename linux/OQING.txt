@@ -1,0 +1,33 @@
+ÖZBEK (YANGI ALIFBO) KLAVIATURASI — LINUX
+
+ÖRNATIŞ
+  1. Arxivni oçing va şu papkada terminalni işga tuşiring.
+  2. Yozing:  sudo sh ornatish.sh
+  3. Tizimdan çiqib, qayta kiring.
+  4. GNOME: Settings > Keyboard > Input Sources > + > Uzbek > Özbek (yangi alifbo)
+     KDE:   System Settings > Keyboard > Layouts > Add > Özbek (yangi alifbo)
+     Boşqa muhitda (X11):  setxkbmap ozbek
+
+OLIB TAŞLAŞ
+  Avval sozlamalardan klaviaturani olib taşlang, keyin:  sudo sh ornatish.sh ochirish
+
+ESLATMA
+  Tizim yangilanişi (xkb-data yoki xkeyboard-config) klaviaturani röyxatdan
+  öçirib yuborişi mumkin. Unda 2-qadamni qaytaring.
+
+TUGMALAR (Windows versiyasi bilan bir xil)
+
+  Tugma   Oddiy   Shift   AltGr   AltGr + Shift
+  ;       ş       Ş       ;       :
+  '       ö       Ö       '       "
+  [       ç       Ç       [       {
+  ]       ğ       Ğ       ]       }
+  `       ʼ       "       `       ~
+  \       ;       :       \       |
+
+  AltGr + O, G, S, C ham ö, ğ, ş, ç beradi. Inglizça harflar öz joyida.
+  Sinab köring: Özbekiston, toğ, şahar, çoy, maʼno
+
+Bu mustaqil işlanma, davlatning rasmiy klaviaturasi emas.
+
+AltGr — klaviaturaning öng tomonidagi Alt tugmasi.

@@ -67,7 +67,7 @@ public class Ver4DictEncoder implements DictEncoder {
             if (!binaryDict.addUnigramEntry(wordProperty.mWord, wordProperty.getProbability(), null, 0,
                 wordProperty.mIsBeginningOfSentence, wordProperty.mIsNotAWord,
                 wordProperty.mIsPossiblyOffensive, 0 /* timestamp */)) {
-                Log.e(TAG, "Cannot add unigram entry for " + wordProperty.mWord);
+                Log.e(TAG, "Cannot add unigram entry");
             }
             if (binaryDict.needsToRunGC(true /* mindsBlockByGC */)) {
                 if (!binaryDict.flushWithGC()) {

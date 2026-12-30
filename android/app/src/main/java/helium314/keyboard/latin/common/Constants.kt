@@ -7,7 +7,8 @@ object Links {
     const val DICTIONARY_NORMAL_SUFFIX = "dictionaries/"
     const val DICTIONARY_EMOJI_CLDR_SUFFIX = "emoji_cldr_signal_dictionaries/"
     const val GITHUB = "https://github.com/HeliBorg/HeliBoard"
-    const val LICENSE = "$GITHUB/blob/main/LICENSE"
+    const val PROJECT = "https://github.com/KarimovProject/ozbek-klaviatura"
+    const val LICENSE = "$PROJECT/blob/main/LICENSE"
     const val WIKI_URL = "$GITHUB/wiki"
     const val LAYOUT_WIKI_URL = "$WIKI_URL/2.-Layouts"
     const val CUSTOM_LAYOUTS = "$GITHUB/discussions/categories/custom-layout"
@@ -19,7 +20,7 @@ object Links {
     const val BACKGROUND_GESTURE_DATA_VIDEO_YOUTUBE = "https://youtu.be/VJLzVEhY2PY"
     const val BACKGROUND_GESTURE_DATA_WIKI = "$WIKI_URL/Background-Gesture-Data-Gathering"
     const val SWIPE_O_SCOPE = "https://codeberg.org/eclexic/swipe-o-scope"
-    const val COMMUNITY_LINKS = "$GITHUB#to-community"
+    const val COMMUNITY_LINKS = "$PROJECT/issues"
 }
 
 val combiningRange = 0x300..0x35b

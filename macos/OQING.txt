@@ -1,0 +1,31 @@
+ÖZBEK (YANGI ALIFBO) KLAVIATURASI — macOS
+
+ÖRNATIŞ
+  1. "Ozbek (yangi alifbo).keylayout" faylidan nusxa oling (Cmd + C).
+  2. Finder'da Cmd + Shift + G ni bosing, yozing:  ~/Library/Keyboard Layouts
+     Oçilgan papkaga faylni qöying (Cmd + V).
+  3. Tizimdan çiqib, qayta kiring.
+  4. System Settings > Keyboard > Text Input > Input Sources > Edit > +
+     Röyxat oxiridagi "Others" dan Özbek (yangi alifbo) ni tanlab, Add ni bosing.
+
+OLIB TAŞLAŞ
+  Input Sources'dan klaviaturani olib taşlang, keyin şu papkadagi faylni öçiring.
+
+ESLATMA
+  Cmd bilan buyruqlar (Cmd + C, Cmd + V va boşqalar) odatdagidek işlaydi.
+  Parol maydonlarida macOS boşqa klaviaturaga ötkazib qöyişi mumkin.
+
+TUGMALAR (Windows versiyasi bilan bir xil)
+
+  Tugma   Oddiy   Shift   Option   Option + Shift
+  ;       ş       Ş       ;       :
+  '       ö       Ö       '       "
+  [       ç       Ç       [       {
+  ]       ğ       Ğ       ]       }
+  `       ʼ       "       `       ~
+  \       ;       :       \       |
+
+  Option + O, G, S, C ham ö, ğ, ş, ç beradi. Inglizça harflar öz joyida.
+  Sinab köring: Özbekiston, toğ, şahar, çoy, maʼno
+
+Bu mustaqil işlanma, davlatning rasmiy klaviaturasi emas.

@@ -1,0 +1,21 @@
+// Özbek (yangi alifbo) — Windows versiyasi bilan bir xil joylashuv
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    include "us(basic)"
+    name[Group1] = "Özbek (yangi alifbo)";
+
+    key <AC10> { [ scedilla,   Scedilla,   semicolon,    colon      ] };
+    key <AC11> { [ odiaeresis, Odiaeresis, apostrophe,   quotedbl   ] };
+    key <AD11> { [ ccedilla,   Ccedilla,   bracketleft,  braceleft  ] };
+    key <AD12> { [ gbreve,     Gbreve,     bracketright, braceright ] };
+    key <TLDE> { [ U02BC,      quotedbl,   grave,        asciitilde ] };
+    key <BKSL> { [ semicolon,  colon,      backslash,    bar        ] };
+    key <LSGT> { [ backslash,  bar,        backslash,    bar        ] };
+
+    key <AD09> { [ o, O, odiaeresis, Odiaeresis ] };
+    key <AC05> { [ g, G, gbreve,     Gbreve     ] };
+    key <AC02> { [ s, S, scedilla,   Scedilla   ] };
+    key <AB03> { [ c, C, ccedilla,   Ccedilla   ] };
+
+    include "level3(ralt_switch)"
+};

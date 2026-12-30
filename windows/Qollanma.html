@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Özbek (yangi alifbo) klaviaturasi: qöllanma</title>
+<style>
+body{margin:0;background:#f4f6f5;color:#17211e;font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:32px 16px 56px}h1{font-size:28px;line-height:1.25;margin:0 0 8px}h2{font-size:20px;margin:32px 0 8px}
+p,ul,ol{margin:0 0 12px}li{margin-bottom:6px}
+.kb{margin:20px 0}.row{display:flex;gap:4px;margin-bottom:4px}
+.k{flex:1 1 0;min-width:0;height:44px;border:1px solid #cbd5d0;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center}
+.k.n{background:#0b6b57;border-color:#0b6b57;color:#fff;font-weight:700}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid #cbd5d0;padding:7px 10px;text-align:center}th{font-size:14px;color:#55635e}
+kbd{border:1px solid #b5c1bb;border-radius:4px;background:#fff;padding:1px 6px;font:inherit;font-size:.92em}
+@media print{body{background:#fff}main{padding:0}.k.n{color:#000;background:#fff;border:2px solid #000}h2{break-after:avoid}}
+</style></head><body><main>
+<h1>Özbek (yangi alifbo) klaviaturasi</h1>
+<p>Windows 10 va 11 uçun. Ö, Ğ, Ş, Ç harflari bitta tugma bilan yoziladi, inglizça harflar va raqamlar öz joyida qoladi.</p>
+<div class="kb" id="kb"></div>
+<h2>Örnatiş</h2>
+<ol>
+<li>Arxiv ustiga öng tugmani bosib, <b>“Hammasini çiqariş” (Extract All)</b> ni tanlang. Arxivning içidan turib işga tuşirmang.</li>
+<li>Çiqarilgan papkadagi <b>Ornatish.cmd</b> ustiga ikki marta bosing.</li>
+<li>Windows ruxsat söraganda <b>“Ha”</b> ni bosing. Kompyuterda administrator huquqi kerak böladi.</li>
+<li><kbd>Win</kbd> + <kbd>Böş joy</kbd> bilan <b>Özbek (yangi alifbo)</b> ni tanlang. Röyxatda çiqmasa, Windows’dan çiqib qayta kiring.</li>
+</ol>
+<p>Faylda raqamli imzo yöq, şuning uçun Windows ogohlantirişi mumkin. Faqat özingiz işongan odamdan olgan nusxani örnating.</p>
+<h2>Tugmalar</h2>
+<table><thead><tr><th>Tugma</th><th>Oddiy</th><th>Shift</th><th>AltGr</th><th>AltGr + Shift</th></tr></thead><tbody>
+<tr><td>;</td><td>ş</td><td>Ş</td><td>;</td><td>:</td></tr><tr><td>'</td><td>ö</td><td>Ö</td><td>'</td><td>"</td></tr>
+<tr><td>[</td><td>ç</td><td>Ç</td><td>[</td><td>{</td></tr><tr><td>]</td><td>ğ</td><td>Ğ</td><td>]</td><td>}</td></tr>
+<tr><td>`</td><td>ʼ (tutuq)</td><td>"</td><td>`</td><td>~</td></tr><tr><td>\</td><td>;</td><td>:</td><td>\</td><td>|</td></tr></tbody></table>
+<p style="margin-top:12px">AltGr klaviaturaning öng tomonidagi Alt tugmasidir. Yangi joylarni eslab qolguningizça <kbd>AltGr</kbd> + <kbd>O</kbd>, <kbd>G</kbd>, <kbd>S</kbd>, <kbd>C</kbd> ham ö, ğ, ş, ç beradi.</p>
+<p>Sinab köring: <b>Özbekiston, toğ, şahar, çoy, maʼno</b>.</p>
+<h2>Olib taşlaş</h2>
+<p><b>Ochirish.cmd</b> ustiga ikki marta bosing. “Fayl band” degan yozuv çiqsa, kompyuterni qayta yoqib, uni yana bir marta işga tuşiring.</p>
+<h2>Bilib qöying</h2>
+<ul>
+<li>Bu mustaqil işlanma, davlatning rasmiy klaviaturasi emas. Rasmiy joylaşuv tasdiqlansa, farq qilişi mumkin.</li>
+<li>64-bitli Intel va AMD kompyuterlarda işlaydi, ARM protsessorli kompyuterlarda işlamaydi.</li>
+<li>Bu faqat tugmalar jadvali: fonda dastur işlamaydi, yozganingiz heç qayerga saqlanmaydi va yuborilmaydi.</li>
+<li>Windows <kbd>Ctrl</kbd> + <kbd>Alt</kbd> ni AltGr deb qabul qiladi, şuning uçun ayrim dasturlardagi Ctrl + Alt buyruqlari örniga harf çiqişi mumkin.</li>
+</ul>
+</main><script>
+document.getElementById('kb').innerHTML=["ʼ 1 2 3 4 5 6 7 8 9 0 - =","Q W E R T Y U I O P Ç Ğ ;","A S D F G H J K L Ş Ö","Z X C V B N M , . /"].map((r,i)=>'<div class="row" style="padding-left:'+[0,20,30,48][i]+'px">'+r.split(' ').map(c=>'<div class="k'+('ʼÇĞŞÖ'.includes(c)?' n':'')+'">'+c+'</div>').join('')+'</div>').join('');
+</script></body></html>
