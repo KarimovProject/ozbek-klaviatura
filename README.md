@@ -54,10 +54,9 @@ d3bfbf1710f0b071fd1f9bd936166fdc4506641c3ea10b5e04a91a09f7cd70e1
 
 [Issues](https://github.com/KarimovProject/ozbek-klaviatura/issues) bölimida yozing: qaysi tizim, qaysi versiya va nima bölgani. Issues hammaga körinadi, şuning uçun parol, telefon raqami yoki şaxsiy yozişmalarni qöşmang.
 
-## Litsenziya va minnatdorçilik
+## Litsenziya
 
-Kod [GPL-3.0](LICENSE) litsenziyasida. Android ilovasi [HeliBoard](https://github.com/HeliBorg/HeliBoard) 4.2 asosida yasalgan, uning mualliflariga rahmat. Özgarişlar röyxati: [android/README.md](android/README.md).
-
-Özbekça luğat [uktamov-sh/alifbo](https://github.com/uktamov-sh/alifbo) loyihasining röyxatidan olingan va qayta işlangan: özbekça Vikipediya mualliflari, [CC BY-SA 4.0](android/LICENSE-CC-BY-SA-4.0).
+Litsenziya, mualliflar va özgarişlar röyxati: [android/README.md](android/README.md).
+Luğat: özbekça Vikipediya mualliflari, [CC BY-SA 4.0](android/LICENSE-CC-BY-SA-4.0).
 
 Bu mustaqil işlanma, davlatning rasmiy klaviaturasi emas.
