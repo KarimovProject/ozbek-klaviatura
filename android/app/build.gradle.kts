@@ -10,20 +10,33 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "helium314.keyboard"
-        minSdk = 21
+        applicationId = "uz.ozbek.klaviatura"
+        minSdk = 26
         targetSdk = 37
-        versionCode = 4201
-        versionName = "4.2"
+        versionCode = 2
+        versionName = "1.1"
         ndk {
             abiFilters.clear()
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
         }
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
 
+    signingConfigs {
+        create("ozbek") { // kalit git'dan taşqarida saqlanadi
+            val f = file(System.getenv("OZBEK_KEYSTORE") ?: "yoq.jks")
+            if (f.exists()) {
+                storeFile = f
+                storePassword = System.getenv("OZBEK_PASS")
+                keyAlias = "ozbek"
+                keyPassword = System.getenv("OZBEK_PASS")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (System.getenv("OZBEK_KEYSTORE") != null) signingConfig = signingConfigs.getByName("ozbek")
             isMinifyEnabled = true
             isShrinkResources = false
             isDebuggable = false
@@ -66,7 +79,7 @@ android {
             }
             variant.outputs.forEach { output ->
                 if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
-                    output.outputFileName = "HeliBoard_${defaultConfig.versionName}-${variant.buildType}.apk"
+                    output.outputFileName = "Ozbek-klaviatura_${defaultConfig.versionName}-${variant.buildType}.apk"
                 }
             }
         }
