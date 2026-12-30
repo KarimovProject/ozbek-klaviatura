@@ -1,0 +1,10 @@
+*.jks
+*.keystore
+parol*.txt
+kalit/
+local.properties
+.gradle/
+build/
+*.apk
+*.zip
+*.tar.gz
